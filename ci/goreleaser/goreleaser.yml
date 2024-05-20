@@ -18,8 +18,6 @@ builds:
       - arm64
       - s390x
     binary: tyk-pump
-    env:
-      - GOEXPERIMENT={{ .Env.GOEXPERIMENT | default "" }}
 dockers:
   # Build tykio/tyk-pump-docker-pub, docker.tyk.io/tyk-pump/tyk-pump (amd64)
   - ids:
@@ -27,8 +25,6 @@ dockers:
     image_templates:
       - "tykio/tyk-pump-docker-pub:{{.Tag}}-amd64"
       - "docker.tyk.io/tyk-pump/tyk-pump:{{.Tag}}-amd64"
-      - "tykio/tyk-pump-docker-pub:{{.Tag}}-boringcrypto-amd64"
-      - "docker.tyk.io/tyk-pump/tyk-pump:{{.Tag}}-boringcrypto-amd64"
     build_flag_templates:
       - "--build-arg=PORTS=80"
       - "--platform=linux/amd64"
@@ -84,12 +80,6 @@ docker_manifests:
     image_templates:
       - docker.tyk.io/tyk-pump/tyk-pump:{{ .Tag }}-amd64
       - docker.tyk.io/tyk-pump/tyk-pump:{{ .Tag }}-arm64
-  - name_template: tykio/tyk-pump-docker-pub:{{ .Tag }}-boringcrypto
-    image_templates:
-      - tykio/tyk-pump-docker-pub:{{ .Tag }}-boringcrypto-amd64
-  - name_template: docker.tyk.io/tyk-pump/tyk-pump:{{ .Tag }}-boringcrypto
-    image_templates:
-      - docker.tyk.io/tyk-pump/tyk-pump:{{ .Tag }}-boringcrypto-amd64
 nfpms:
   - id: std
     vendor: "Tyk Technologies Ltd"
