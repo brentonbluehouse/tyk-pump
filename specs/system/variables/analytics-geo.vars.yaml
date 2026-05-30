@@ -4,3 +4,7 @@ variables:
       type: bool
       direction: input
       description: MaxMind GeoIP DB is operator-supplied and may be absent.
+    - name: geo_lookup_short_circuits_when_db_absent
+      type: bool
+      direction: output
+      description: True iff GeoIP enrichment returns cleanly (empty result, no panic) when the GeoIP DB handle is nil or returns no record for an IP.
